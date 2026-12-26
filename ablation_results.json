@@ -1,0 +1,32 @@
+[
+  {
+    "config": "A. Notebook baseline",
+    "last_epoch": 86.32,
+    "best_epoch": 87.08,
+    "features": 5000
+  },
+  {
+    "config": "B. + HTML stripped first",
+    "last_epoch": 85.98,
+    "best_epoch": 86.68,
+    "features": 5000
+  },
+  {
+    "config": "C. + whole-word stopwords",
+    "last_epoch": 87.86,
+    "best_epoch": 88.93,
+    "features": 5000
+  },
+  {
+    "config": "D. + negations kept",
+    "last_epoch": 87.85,
+    "best_epoch": 88.99,
+    "features": 5000
+  },
+  {
+    "config": "E. + bigrams, 10k features",
+    "last_epoch": 88.36,
+    "best_epoch": 89.85,
+    "features": 10000
+  }
+]

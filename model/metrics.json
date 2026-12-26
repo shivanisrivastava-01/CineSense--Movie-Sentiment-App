@@ -1,0 +1,7 @@
+{
+  "test_accuracy": 89.92,
+  "train_size": 39665,
+  "test_size": 9917,
+  "vocab_size": 10000,
+  "epochs": 4
+}

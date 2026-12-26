@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineSense — Movie Review Sentiment Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="marquee-lights" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Now showing · RNN · PyTorch</p>
+    <h1>Cine<span>Sense</span></h1>
+    <p class="tagline">Paste any movie review. Our recurrent neural network decides whether the critic loved it or hated it.</p>
+    <div class="stats">
+      <div><strong>{{ metrics.test_accuracy }}%</strong><span>test accuracy</span></div>
+      <div><strong>{{ "{:,}".format(metrics.train_size) }}</strong><span>training reviews</span></div>
+      <div><strong>{{ "{:,}".format(metrics.vocab_size) }}</strong><span>TF-IDF features</span></div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- INPUT -->
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>Your review</h2>
+        <span id="wordCount" class="mono">0 words</span>
+      </div>
+
+      <textarea id="review" placeholder="e.g. The cinematography was breathtaking and the lead actor gave the performance of his career. I was hooked from the first scene..." maxlength="10000"></textarea>
+
+      <div class="samples">
+        <span class="samples-label">Try one:</span>
+        <button class="chip" data-sample="pos">😍 Rave</button>
+        <button class="chip" data-sample="neg">😤 Rant</button>
+        <button class="chip" data-sample="mixed">🤔 Mixed</button>
+        <button class="chip" data-sample="sarcasm">🙃 Tricky</button>
+      </div>
+
+      <div class="actions">
+        <button id="clearBtn" class="btn ghost">Clear</button>
+        <button id="predictBtn" class="btn primary">
+          <span class="btn-label">Analyze sentiment</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="hint mono">Ctrl + Enter to analyze</p>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <!-- RESULT -->
+    <section class="panel result-panel" id="resultPanel" aria-live="polite">
+      <div class="empty" id="emptyState">
+        <div class="reel" aria-hidden="true"></div>
+        <p>Your verdict will appear here.</p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="ticket" id="ticket">
+          <div class="ticket-main">
+            <div>
+              <p class="mono small">VERDICT <span class="emoji" id="emoji"></span></p>
+              <p class="verdict" id="verdict">—</p>
+            </div>
+          </div>
+          <div class="ticket-stub">
+            <p class="mono small">CONFIDENCE</p>
+            <p class="confidence" id="confidence">0%</p>
+          </div>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-labels mono small"><span>NEGATIVE</span><span>POSITIVE</span></div>
+          <div class="meter"><div class="meter-needle" id="needle"></div></div>
+          <p class="mono small center" id="probText"></p>
+        </div>
+
+        <div class="words">
+          <div>
+            <h3 class="pos-title">Pushed it positive</h3>
+            <ul id="posWords" class="word-list"></ul>
+          </div>
+          <div>
+            <h3 class="neg-title">Pushed it negative</h3>
+            <ul id="negWords" class="word-list"></ul>
+          </div>
+        </div>
+
+        <details class="cleaned">
+          <summary>What the model actually saw (after pre-processing)</summary>
+          <p class="mono" id="cleanedText"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel history-panel">
+    <div class="panel-head">
+      <h2>Recent analyses</h2>
+      <button id="clearHistory" class="btn ghost small-btn">Clear history</button>
+    </div>
+    <ul id="history" class="history"><li class="history-empty">Nothing yet.</li></ul>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span>01</span><h3>Clean</h3><p>Lowercase, strip HTML, URLs &amp; punctuation, drop stopwords (keeping "not"), stem words.</p></li>
+      <li><span>02</span><h3>Vectorize</h3><p>TF-IDF turns the review into a {{ "{:,}".format(metrics.vocab_size) }}-number vector of word &amp; word-pair importance.</p></li>
+      <li><span>03</span><h3>RNN</h3><p>A 128-unit recurrent layer + linear layer scores the vector.</p></li>
+      <li><span>04</span><h3>Verdict</h3><p>Sigmoid turns the score into a probability: ≥ 50% means positive.</p></li>
+    </ol>
+  </section>
+
+  <footer>Mini project · Sentiment analysis on 50K IMDB reviews · Flask + PyTorch</footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
